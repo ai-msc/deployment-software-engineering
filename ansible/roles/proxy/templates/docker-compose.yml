@@ -1,0 +1,31 @@
+networks:
+  public-network:
+    driver: bridge
+    internal: false
+    name: "{{ public_network_name }}"
+
+services:
+  traefik:
+    image: "{{ service_image }}"
+    container_name: "{{ service_name }}"
+    ports:
+      - "{{ http_port }}:{{ http_port }}"
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+      - type: bind
+        source: ./traefik.yml
+        target: /etc/traefik/traefik.yml
+        read_only: true
+    networks:
+      public-network:
+    labels:
+      # core
+      - traefik.enable=true
+      - traefik.http.services.{{ service_name }}.loadbalancer.server.port={{ service_port }}
+      # http
+      - traefik.http.routers.{{ service_name }}.entrypoints=web_insecure
+      - traefik.http.routers.{{ service_name }}.rule=Host(`{{ http_route }}`)
+      - traefik.http.routers.{{ service_name }}.service=api@internal

@@ -1,0 +1,4 @@
+---
+service_stack_name: "app"
+service_directory: "{{ stacks_directory }}/{{ service_stack_name }}"
+service_stack_file: "{{ service_directory }}/docker-compose.yml"

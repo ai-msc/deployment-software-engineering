@@ -1,0 +1,17 @@
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web_insecure:
+    address: ":{{ http_port }}"
+
+providers:
+  docker:
+    network: "{{ public_network_name }}"
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false

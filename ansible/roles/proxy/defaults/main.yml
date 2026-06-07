@@ -1,0 +1,8 @@
+---
+# proxy
+service_name: "{{ proxy_service }}"
+service_image: "traefik:latest"
+service_port: "8080"
+
+# routes
+http_route: "{{ proxy_local_domain }}"

@@ -1,0 +1,20 @@
+---
+# machines
+stacks_directory: "/home/{{ ansible_user }}"
+
+# public network
+public_network_name: "public_network"
+
+# domains
+local_domain: "localhost"
+
+# proxy
+proxy_service: "proxy"
+proxy_local_domain: "{{ proxy_service }}.{{ local_domain }}"
+
+# app
+app_service: "app"
+app_local_domain: "{{ app_service }}.{{ local_domain }}"
+
+# ports
+http_port: "80"

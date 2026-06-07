@@ -1,0 +1,8 @@
+---
+# app
+service_name: "{{ app_service }}"
+service_image: "ghcr.io/bob-master-degree/software-engineering:latest"
+service_port: "8501"
+
+# routes
+http_route: "{{ app_local_domain }}"

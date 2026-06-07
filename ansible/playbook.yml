@@ -1,0 +1,10 @@
+---
+- name: "Deploy Proxy"
+  hosts: master
+  roles:
+    - proxy
+
+- name: "Deploy App"
+  hosts: master
+  roles:
+    - app
